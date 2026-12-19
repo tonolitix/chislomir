@@ -1,0 +1,11 @@
+/* на весь экран, без скролла, выделения и зума */
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #0b0828; overscroll-behavior: none; position: fixed; inset: 0; touch-action: none; font-family: "Segoe UI", Roboto, Arial, sans-serif; }
+#stage { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+#game { display: block; touch-action: none; image-rendering: auto; background: #120e3a; }
+#loading { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; color: #ffe27a; font-size: 28px; font-weight: bold; background: #0b0828; z-index: 5; }
+/* экран «поверните телефон» — только на вертикальном экране сенсорных устройств */
+#rotate { display: none; position: fixed; inset: 0; z-index: 10; background: #0b0828; color: #fff; flex-direction: column; align-items: center; justify-content: center; text-align: center; font-size: 22px; font-weight: bold; padding: 24px; }
+#rotate .phone { width: 54px; height: 90px; border: 5px solid #ffe27a; border-radius: 12px; margin-bottom: 26px; animation: turn 2.2s ease-in-out infinite; }
+@keyframes turn { 0%, 20% { transform: rotate(0deg); } 60%, 100% { transform: rotate(-90deg); } }
+@media (orientation: portrait) and (pointer: coarse) { #rotate { display: flex; } }
